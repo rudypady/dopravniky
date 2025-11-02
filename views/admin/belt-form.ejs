@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html class="light" lang="sk">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title><%= belt ? 'Editovať pás' : 'Pridať nový pás' %> - Admin panel</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="/js/tailwind-config.js"></script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-text-primary-light dark:text-text-primary-dark">
+    <div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+        <div class="layout-container flex h-full grow flex-col">
+            <header class="p-6 md:px-10 border-b border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark">
+                <div class="flex items-center gap-4">
+                    <a href="/admin" class="p-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700">
+                        <span class="material-symbols-outlined">arrow_back</span>
+                    </a>
+                    <div class="flex flex-col gap-1">
+                        <p class="text-2xl font-bold leading-tight tracking-tight">
+                            <%= belt ? 'Editovať pás' : 'Pridať nový pás' %>
+                        </p>
+                        <p class="text-text-secondary-light dark:text-text-secondary-dark text-sm font-normal leading-normal">
+                            <%= belt ? 'Upravte informácie o páse' : 'Vyplňte všetky potrebné informácie' %>
+                        </p>
+                    </div>
+                </div>
+            </header>
+
+            <main class="flex-grow p-6 md:px-10">
+                <div class="max-w-3xl mx-auto">
+                    <% if (error) { %>
+                        <div class="mb-6 p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg">
+                            <div class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-red-600 dark:text-red-400">error</span>
+                                <p class="text-sm text-red-800 dark:text-red-400"><%= error %></p>
+                            </div>
+                        </div>
+                    <% } %>
+
+                    <div class="bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark rounded-xl p-8">
+                        <form method="POST" action="<%= belt ? '/admin/belt/edit/' + belt.id : '/admin/belt/new' %>">
+                            <div class="space-y-6">
+                                <!-- Kód a Názov -->
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label for="code" class="block text-sm font-medium mb-2">Kód pásu *</label>
+                                        <input type="text" 
+                                               name="code" 
+                                               id="code" 
+                                               required
+                                               value="<%= belt ? belt.code : '' %>"
+                                               class="w-full rounded-lg border border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark py-2 px-4 text-sm focus:border-primary focus:ring-primary"
+                                               placeholder="napr. DP-00123">
+                                    </div>
+
+                                    <div>
+                                        <label for="name" class="block text-sm font-medium mb-2">Názov *</label>
+                                        <input type="text" 
+                                               name="name" 
+                                               id="name" 
+                                               required
+                                               value="<%= belt ? belt.name : '' %>"
+                                               class="w-full rounded-lg border border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark py-2 px-4 text-sm focus:border-primary focus:ring-primary"
+                                               placeholder="napr. Pás Zelený Hrubý 500">
+                                    </div>
+                                </div>
+
+                                <!-- Šírka a Dĺžka -->
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label for="width" class="block text-sm font-medium mb-2">Šírka (mm) *</label>
+                                        <input type="number" 
+                                               name="width" 
+                                               id="width" 
+                                               required
+                                               min="100"
+                                               max="1200"
+                                               value="<%= belt ? belt.width : '' %>"
+                                               class="w-full rounded-lg border border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark py-2 px-4 text-sm focus:border-primary focus:ring-primary"
+                                               placeholder="500">
+                                    </div>
+
+                                    <div>
+                                        <label for="length" class="block text-sm font-medium mb-2">Dĺžka (m) *</label>
+                                        <input type="number" 
+                                               name="length" 
+                                               id="length" 
+                                               required
+                                               min="10"
+                                               max="500"
+                                               value="<%= belt ? belt.length : '' %>"
+                                               class="w-full rounded-lg border border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark py-2 px-4 text-sm focus:border-primary focus:ring-primary"
+                                               placeholder="120">
+                                    </div>
+                                </div>
+
+                                <!-- Farba -->
+                                <div>
+                                    <label for="color" class="block text-sm font-medium mb-2">Farba *</label>
+                                    <select name="color" 
+                                            id="color" 
+                                            required
+                                            class="w-full rounded-lg border border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark py-2 px-4 text-sm focus:border-primary focus:ring-primary">
+                                        <option value="">Vyberte farbu</option>
+                                        <option value="Zelený" <%= belt && belt.color === 'Zelený' ? 'selected' : '' %>>Zelený</option>
+                                        <option value="Biely" <%= belt && belt.color === 'Biely' ? 'selected' : '' %>>Biely</option>
+                                        <option value="Čierny" <%= belt && belt.color === 'Čierny' ? 'selected' : '' %>>Čierny</option>
+                                        <option value="Modrý" <%= belt && belt.color === 'Modrý' ? 'selected' : '' %>>Modrý</option>
+                                        <option value="Červený" <%= belt && belt.color === 'Červený' ? 'selected' : '' %>>Červený</option>
+                                    </select>
+                                </div>
+
+                                <!-- Vlastnosti -->
+                                <div>
+                                    <label class="block text-sm font-medium mb-3">Vlastnosti</label>
+                                    <div class="space-y-3">
+                                        <div class="flex items-center gap-2">
+                                            <input type="checkbox" 
+                                                   name="is_rough" 
+                                                   id="is_rough"
+                                                   <%= belt && belt.is_rough ? 'checked' : '' %>
+                                                   class="h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary">
+                                            <label for="is_rough" class="text-sm">Drsný povrch</label>
+                                        </div>
+                                        <div class="flex items-center gap-2">
+                                            <input type="checkbox" 
+                                                   name="is_rubberized" 
+                                                   id="is_rubberized"
+                                                   <%= belt && belt.is_rubberized ? 'checked' : '' %>
+                                                   class="h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary">
+                                            <label for="is_rubberized" class="text-sm">Pogumovaný</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Popis -->
+                                <div>
+                                    <label for="description" class="block text-sm font-medium mb-2">Popis</label>
+                                    <textarea name="description" 
+                                              id="description" 
+                                              rows="4"
+                                              class="w-full rounded-lg border border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark py-2 px-4 text-sm focus:border-primary focus:ring-primary"
+                                              placeholder="Podrobný popis pásu..."><%= belt ? (belt.description || '') : '' %></textarea>
+                                </div>
+
+                                <!-- Cena a Sklad -->
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label for="price" class="block text-sm font-medium mb-2">Cena (€)</label>
+                                        <input type="number" 
+                                               name="price" 
+                                               id="price" 
+                                               step="0.01"
+                                               min="0"
+                                               value="<%= belt ? (belt.price || '') : '' %>"
+                                               class="w-full rounded-lg border border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark py-2 px-4 text-sm focus:border-primary focus:ring-primary"
+                                               placeholder="1250.00">
+                                    </div>
+
+                                    <div>
+                                        <label for="stock" class="block text-sm font-medium mb-2">Skladové množstvo (ks)</label>
+                                        <input type="number" 
+                                               name="stock" 
+                                               id="stock" 
+                                               min="0"
+                                               value="<%= belt ? (belt.stock || 0) : 0 %>"
+                                               class="w-full rounded-lg border border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark py-2 px-4 text-sm focus:border-primary focus:ring-primary"
+                                               placeholder="15">
+                                    </div>
+                                </div>
+
+                                <!-- URL obrázku -->
+                                <div>
+                                    <label for="image_url" class="block text-sm font-medium mb-2">URL obrázku</label>
+                                    <input type="url" 
+                                           name="image_url" 
+                                           id="image_url" 
+                                           value="<%= belt ? (belt.image_url || '') : '' %>"
+                                           class="w-full rounded-lg border border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark py-2 px-4 text-sm focus:border-primary focus:ring-primary"
+                                           placeholder="https://example.com/image.jpg">
+                                </div>
+
+                                <!-- Tlačidlá -->
+                                <div class="flex gap-3 pt-4 border-t border-border-light dark:border-border-dark">
+                                    <a href="/admin" 
+                                       class="flex-1 justify-center text-center items-center rounded-lg px-4 py-3 text-sm font-semibold shadow-sm ring-1 ring-inset ring-border-light dark:ring-border-dark text-text-primary-light dark:text-text-primary-dark hover:bg-gray-50 dark:hover:bg-gray-800">
+                                        Zrušiť
+                                    </a>
+                                    <button type="submit" 
+                                            class="flex-1 justify-center text-center items-center rounded-lg bg-primary px-4 py-3 text-sm font-semibold text-white shadow-sm hover:bg-primary/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                                        <%= belt ? 'Uložiť zmeny' : 'Vytvoriť pás' %>
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html class="light" lang="sk">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Detail pásu - <%= belt.name %></title>
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="/js/tailwind-config.js"></script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-text-primary-light dark:text-text-primary-dark">
+    <div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+        <div class="layout-container flex h-full grow flex-col">
+            <header class="p-6 md:px-10 border-b border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark">
+                <div class="flex items-center gap-4">
+                    <a href="/" class="p-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700">
+                        <span class="material-symbols-outlined">arrow_back</span>
+                    </a>
+                    <div class="flex flex-col gap-1">
+                        <p class="text-2xl font-bold leading-tight tracking-tight">Detail pásu</p>
+                        <p class="text-text-secondary-light dark:text-text-secondary-dark text-sm font-normal leading-normal"><%= belt.code %></p>
+                    </div>
+                </div>
+            </header>
+
+            <main class="flex-grow p-6 md:px-10">
+                <div class="max-w-4xl mx-auto">
+                    <div class="bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark rounded-xl p-8">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <!-- Ľavá strana - Obrázok -->
+                            <div class="flex items-center justify-center bg-gray-100 dark:bg-gray-800 rounded-lg p-8 min-h-[300px]">
+                                <% if (belt.image_url) { %>
+                                    <img src="<%= belt.image_url %>" alt="<%= belt.name %>" class="max-w-full h-auto rounded-lg">
+                                <% } else { %>
+                                    <div class="text-center">
+                                        <span class="material-symbols-outlined text-6xl text-gray-400">image</span>
+                                        <p class="text-gray-500 mt-2">Obrázok nie je dostupný</p>
+                                    </div>
+                                <% } %>
+                            </div>
+
+                            <!-- Pravá strana - Informácie -->
+                            <div class="flex flex-col gap-6">
+                                <div>
+                                    <h1 class="text-3xl font-bold mb-2"><%= belt.name %></h1>
+                                    <p class="text-xl text-text-secondary-light dark:text-text-secondary-dark"><%= belt.code %></p>
+                                </div>
+
+                                <% if (belt.description) { %>
+                                    <div>
+                                        <h3 class="text-sm font-semibold text-text-secondary-light dark:text-text-secondary-dark mb-2">Popis</h3>
+                                        <p class="text-base"><%= belt.description %></p>
+                                    </div>
+                                <% } %>
+
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div class="p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                                        <p class="text-sm text-text-secondary-light dark:text-text-secondary-dark mb-1">Šírka</p>
+                                        <p class="text-2xl font-bold"><%= belt.width %> mm</p>
+                                    </div>
+                                    <div class="p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                                        <p class="text-sm text-text-secondary-light dark:text-text-secondary-dark mb-1">Dĺžka</p>
+                                        <p class="text-2xl font-bold"><%= belt.length %> m</p>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <h3 class="text-sm font-semibold text-text-secondary-light dark:text-text-secondary-dark mb-3">Vlastnosti</h3>
+                                    <div class="flex flex-wrap gap-2">
+                                        <% if (belt.color === 'Zelený') { %>
+                                            <span class="inline-flex items-center rounded-md bg-green-50 dark:bg-green-900/50 px-3 py-1.5 text-sm font-medium text-green-700 dark:text-green-400 ring-1 ring-inset ring-green-600/20 dark:ring-green-500/30"><%= belt.color %></span>
+                                        <% } else if (belt.color === 'Biely') { %>
+                                            <span class="inline-flex items-center rounded-md bg-gray-50 dark:bg-gray-700/50 px-3 py-1.5 text-sm font-medium text-gray-700 dark:text-gray-400 ring-1 ring-inset ring-gray-600/20 dark:ring-gray-500/30"><%= belt.color %></span>
+                                        <% } else { %>
+                                            <span class="inline-flex items-center rounded-md bg-gray-800 dark:bg-gray-600/50 px-3 py-1.5 text-sm font-medium text-white dark:text-gray-300 ring-1 ring-inset ring-gray-700/20 dark:ring-gray-600/30"><%= belt.color %></span>
+                                        <% } %>
+                                        
+                                        <% if (belt.is_rough) { %>
+                                            <span class="inline-flex items-center rounded-md bg-gray-50 dark:bg-gray-700/50 px-3 py-1.5 text-sm font-medium text-gray-600 dark:text-gray-300 ring-1 ring-inset ring-gray-500/10 dark:ring-gray-600">Drsný</span>
+                                        <% } %>
+                                        
+                                        <% if (belt.is_rubberized) { %>
+                                            <span class="inline-flex items-center rounded-md bg-blue-50 dark:bg-blue-900/50 px-3 py-1.5 text-sm font-medium text-blue-700 dark:text-blue-400 ring-1 ring-inset ring-blue-700/10 dark:ring-blue-600">Pogumovaný</span>
+                                        <% } %>
+                                    </div>
+                                </div>
+
+                                <% if (belt.price) { %>
+                                    <div class="pt-4 border-t border-border-light dark:border-border-dark">
+                                        <p class="text-sm text-text-secondary-light dark:text-text-secondary-dark mb-1">Cena</p>
+                                        <p class="text-3xl font-bold text-primary"><%= belt.price.toFixed(2) %> €</p>
+                                    </div>
+                                <% } %>
+
+                                <% if (belt.stock !== undefined) { %>
+                                    <div class="flex items-center gap-2">
+                                        <span class="material-symbols-outlined text-<%= belt.stock > 10 ? 'success' : (belt.stock > 0 ? 'orange-500' : 'danger') %>">inventory</span>
+                                        <p class="text-sm">
+                                            <% if (belt.stock > 10) { %>
+                                                <span class="text-success font-medium">Skladom (<%= belt.stock %> ks)</span>
+                                            <% } else if (belt.stock > 0) { %>
+                                                <span class="text-orange-500 font-medium">Nízky stav (<%= belt.stock %> ks)</span>
+                                            <% } else { %>
+                                                <span class="text-danger font-medium">Nie je skladom</span>
+                                            <% } %>
+                                        </p>
+                                    </div>
+                                <% } %>
+
+                                <div class="flex gap-3 pt-4">
+                                    <a href="/" class="flex-1 justify-center text-center items-center rounded-lg px-4 py-3 text-sm font-semibold shadow-sm ring-1 ring-inset ring-border-light dark:ring-border-dark text-text-primary-light dark:text-text-primary-dark hover:bg-gray-50 dark:hover:bg-gray-800">
+                                        Späť na vyhľadávanie
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+</body>
+</html>

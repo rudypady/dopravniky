@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html class="light" lang="sk">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Admin Dashboard - Dopravníkové pásy</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="/js/tailwind-config.js"></script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-text-primary-light dark:text-text-primary-dark">
+    <div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+        <div class="layout-container flex h-full grow flex-col">
+            <header class="p-6 md:px-10 border-b border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark">
+                <div class="flex flex-wrap justify-between gap-3 items-center">
+                    <div class="flex flex-col gap-1">
+                        <p class="text-2xl font-bold leading-tight tracking-tight">Admin Dashboard</p>
+                        <p class="text-text-secondary-light dark:text-text-secondary-dark text-sm font-normal leading-normal">Správa dopravníkových pásov</p>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <span class="text-sm text-text-secondary-light dark:text-text-secondary-dark">
+                            Prihlásený: <span class="font-medium"><%= username %></span>
+                        </span>
+                        <a href="/" class="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg ring-1 ring-inset ring-border-light dark:ring-border-dark hover:bg-gray-50 dark:hover:bg-gray-800">
+                            <span class="material-symbols-outlined">home</span>
+                            Vyhľadávanie
+                        </a>
+                        <a href="/admin/logout" class="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg bg-danger text-white hover:bg-danger/80">
+                            <span class="material-symbols-outlined">logout</span>
+                            Odhlásiť sa
+                        </a>
+                    </div>
+                </div>
+            </header>
+
+            <main class="flex-grow p-6 md:px-10">
+                <% if (success === 'created') { %>
+                    <div class="mb-6 p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg">
+                        <div class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-green-600 dark:text-green-400">check_circle</span>
+                            <p class="text-sm text-green-800 dark:text-green-400">Pás bol úspešne vytvorený!</p>
+                        </div>
+                    </div>
+                <% } else if (success === 'updated') { %>
+                    <div class="mb-6 p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg">
+                        <div class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-green-600 dark:text-green-400">check_circle</span>
+                            <p class="text-sm text-green-800 dark:text-green-400">Pás bol úspešne aktualizovaný!</p>
+                        </div>
+                    </div>
+                <% } else if (success === 'deleted') { %>
+                    <div class="mb-6 p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg">
+                        <div class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-green-600 dark:text-green-400">check_circle</span>
+                            <p class="text-sm text-green-800 dark:text-green-400">Pás bol úspešne vymazaný!</p>
+                        </div>
+                    </div>
+                <% } %>
+
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-xl font-bold">Všetky pásy (<%= belts.length %>)</h2>
+                    <a href="/admin/belt/new" class="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-lg bg-primary text-white hover:bg-primary/80">
+                        <span class="material-symbols-outlined">add</span>
+                        Pridať nový pás
+                    </a>
+                </div>
+
+                <div class="bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark rounded-xl overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-border-light dark:divide-border-dark">
+                            <thead class="bg-gray-50 dark:bg-gray-700/50">
+                                <tr>
+                                    <th class="py-3.5 px-4 text-left text-sm font-semibold" scope="col">Kód</th>
+                                    <th class="py-3.5 px-4 text-left text-sm font-semibold" scope="col">Názov</th>
+                                    <th class="py-3.5 px-4 text-left text-sm font-semibold" scope="col">Šírka (mm)</th>
+                                    <th class="py-3.5 px-4 text-left text-sm font-semibold" scope="col">Dĺžka (m)</th>
+                                    <th class="py-3.5 px-4 text-left text-sm font-semibold" scope="col">Cena (€)</th>
+                                    <th class="py-3.5 px-4 text-left text-sm font-semibold" scope="col">Sklad</th>
+                                    <th class="relative py-3.5 pl-3 pr-4" scope="col"><span class="sr-only">Akcie</span></th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-border-light dark:divide-border-dark">
+                                <% belts.forEach(belt => { %>
+                                    <tr>
+                                        <td class="whitespace-nowrap py-4 px-4 text-sm font-medium"><%= belt.code %></td>
+                                        <td class="whitespace-nowrap py-4 px-4 text-sm"><%= belt.name %></td>
+                                        <td class="whitespace-nowrap py-4 px-4 text-sm"><%= belt.width %></td>
+                                        <td class="whitespace-nowrap py-4 px-4 text-sm"><%= belt.length %></td>
+                                        <td class="whitespace-nowrap py-4 px-4 text-sm"><%= belt.price ? belt.price.toFixed(2) : '-' %></td>
+                                        <td class="whitespace-nowrap py-4 px-4 text-sm">
+                                            <% if (belt.stock > 10) { %>
+                                                <span class="text-success font-medium"><%= belt.stock %></span>
+                                            <% } else if (belt.stock > 0) { %>
+                                                <span class="text-orange-500 font-medium"><%= belt.stock %></span>
+                                            <% } else { %>
+                                                <span class="text-danger font-medium">0</span>
+                                            <% } %>
+                                        </td>
+                                        <td class="whitespace-nowrap py-4 pl-3 pr-4 text-right text-sm font-medium">
+                                            <div class="flex justify-end gap-2">
+                                                <a href="/belt/<%= belt.id %>" 
+                                                   class="p-1 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 text-text-secondary-light dark:text-text-secondary-dark"
+                                                   title="Zobraziť">
+                                                    <span class="material-symbols-outlined">visibility</span>
+                                                </a>
+                                                <a href="/admin/belt/edit/<%= belt.id %>" 
+                                                   class="p-1 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 text-text-secondary-light dark:text-text-secondary-dark"
+                                                   title="Editovať">
+                                                    <span class="material-symbols-outlined">edit</span>
+                                                </a>
+                                                <form method="POST" action="/admin/belt/delete/<%= belt.id %>" class="inline" onsubmit="return confirm('Naozaj chcete vymazať tento pás?');">
+                                                    <button type="submit" 
+                                                            class="p-1 rounded-md hover:bg-red-100 dark:hover:bg-red-900/20 text-danger"
+                                                            title="Vymazať">
+                                                        <span class="material-symbols-outlined">delete</span>
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                <% }); %>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+</body>
+</html>

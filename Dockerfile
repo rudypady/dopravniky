@@ -12,8 +12,8 @@ RUN npm install --production
 # Kopírovanie celého projektu
 COPY . .
 
-# Inicializácia databázy
-RUN npm run init-db && npm run seed
+# Vytvorenie databázového priečinka
+RUN mkdir -p database
 
 # Expose port
 EXPOSE 3000
@@ -22,5 +22,5 @@ EXPOSE 3000
 ENV NODE_ENV=production
 ENV PORT=3000
 
-# Spustenie aplikácie
+# Spustenie aplikácie (automaticky inicializuje databázu)
 CMD ["npm", "start"]

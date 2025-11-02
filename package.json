@@ -4,11 +4,11 @@
   "description": "Aplikácia pre správu a vyhľadávanie dopravníkových pásov",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js",
+    "start": "node start-production.js",
+    "start:simple": "node server.js",
     "dev": "nodemon server.js",
     "init-db": "node database/init.js",
-    "seed": "node database/seed.js",
-    "postinstall": "npm run init-db && npm run seed"
+    "seed": "node database/seed.js"
   },
   "engines": {
     "node": ">=18.0.0",
